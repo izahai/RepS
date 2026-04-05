@@ -20,4 +20,13 @@ sealed class Screen(val route: String) {
      * the ViewModel so there is no 100-character URL-encoding headache.
      */
     object Config : Screen("config")
+
+    /** Live rep counting screen started from the practice flow. */
+    object Counting : Screen("counting")
+
+    /** Full-screen SOS alert state. */
+    object Alert : Screen("alert")
+
+    /** Celebration screen shown when exercise is completed. */
+    object Celebration : Screen("celebration")
 }

@@ -43,6 +43,7 @@ internal data class NavItem(
 @Composable
 fun HomeScreen(
     exercises: List<Exercise>,
+    connectionText: String,
     onAddClick: () -> Unit,
     onCardClick: (Exercise) -> Unit
 ) {
@@ -56,7 +57,7 @@ fun HomeScreen(
     )
 
     Scaffold(
-        topBar = { StatusTopBar() },
+        topBar = { StatusTopBar(connectionText = connectionText) },
         bottomBar = {
             RepSosBottomBar(
                 items = navItems,
@@ -115,7 +116,7 @@ fun HomeScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StatusTopBar() {
+fun StatusTopBar(connectionText: String) {
     TopAppBar(
         title = {
             Text(
@@ -134,7 +135,7 @@ fun StatusTopBar() {
             ) {
                 Icon(Icons.Filled.Watch,     "Smartwatch", modifier = Modifier.size(20.dp), tint = Color.Black)
                 Icon(Icons.Filled.Bluetooth, "Bluetooth",  modifier = Modifier.size(20.dp), tint = Color.Black)
-                Text("Connected", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color.Black)
+                Text(connectionText, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color.Black)
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)

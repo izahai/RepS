@@ -6,8 +6,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -29,6 +28,7 @@ import androidx.compose.ui.unit.sp
  *
  * @param exercise  The exercise to edit, or null when creating a new one.
  * @param onSave    Called with (originalId, title, reps, sets) when the user taps Save.
+ * @param onPractice Called with (originalId, title, reps, sets) when the user taps Practice.
  * @param onBack    Called when the user taps the back arrow.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 fun ConfigScreen(
     exercise: Exercise?,
     onSave: (originalId: Int?, title: String, reps: Int, sets: Int) -> Unit,
+    onPractice: (originalId: Int?, title: String, reps: Int, sets: Int) -> Unit,
     onBack: () -> Unit
 ) {
     // ── Local form state (pre-filled when editing) ────────────────────────────
@@ -63,7 +64,7 @@ fun ConfigScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.Filled.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
                             tint = Color.Black
                         )
@@ -150,7 +151,7 @@ fun ConfigScreen(
             Button(
                 onClick = {
                     if (canSave) {
-                        onSave(exercise?.id, title.trim(), repsText.toInt(), setsText.toInt())
+                        onPractice(exercise?.id, title.trim(), repsText.toInt(), setsText.toInt())
                     }
                 },
                 enabled = canSave,
@@ -177,7 +178,7 @@ fun ConfigScreen(
                     Spacer(modifier = Modifier.width(8.dp)) // Adds a small gap
 
                     Icon(
-                        imageVector = Icons.Filled.ArrowForward,
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )
